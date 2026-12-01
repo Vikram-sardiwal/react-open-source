@@ -196,6 +196,11 @@
   background: #5e5ba8;
 }
 
+.add-to-cart-button:focus-visible {
+  outline: 2px solid blue;
+  outline-offset: 2px;
+}
+
 .product-details-error {
   text-align: center;
 }
@@ -473,6 +478,15 @@ html[data-theme="dark"] .welcome p {
   background-color: currentColor;
   border-radius: 2px;
   transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.navbar-hamburger:hover { 
+  background-color: #e5e7eb;
+}
+
+.navbar-hamburger:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
 }
 
 /* Mobile menu — hidden on desktop */
