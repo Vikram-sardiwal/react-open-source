@@ -8,22 +8,33 @@ function ProductList() {
   const [products, setProducts] = useState([]);
   const [status, setStatus] = useState("loading");
 
+  // used to trigger another API request when user clicks try again
+  const [retryCount,setRetryCount] = useState(0);
+
   useEffect(() => {
     const loadProducts = async () => {
+      setStatus("loading");
+      setProducts([]);
       try {
+        // make API request to fetch all the products
         const response = await fetch(PRODUCTS_URL);
+
+        //fetch only rejects automatically network errors
+        // we will manually handle http errors such as 400 and 500
         if (!response.ok) {
           throw new Error("Unable to load products");
         }
-        setProducts(await response.json());
+
+        const data = await response.json();
+        setProducts(data);
         setStatus("success");
-      } catch {
+      } catch (error){
         setStatus("error");
       }
     };
 
     loadProducts();
-  }, []);
+  }, [retryCount]);
 
   return (
     <main className="products-page">
@@ -35,9 +46,15 @@ function ProductList() {
 
       {status === "loading" && <Loading />}
       {status === "error" && (
-        <p className="products-message" role="alert">
-          We couldn&apos;t load the products. Please refresh and try again.
-        </p>
+        <div className="products-message" role="alert">
+          <p>We couldn&apos;t load the products. Please Check your connection and try again.</p>
+
+          <button 
+          type="button"
+          onClick={() => setRetryCount((prev) => prev + 1)}>
+            Try Again
+          </button>
+        </div>
       )}
       {status === "success" && (
         <section className="product-grid" aria-label="Products">

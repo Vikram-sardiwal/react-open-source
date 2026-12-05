@@ -110,12 +110,61 @@
   font-weight: 700;
 }
 
+/* API error message container */
 .products-message {
-  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 30px 20px;
   border: 1px solid #f0caca;
   border-radius: 10px;
   color: #a33;
   text-align: center;
+}
+
+/* Error message text */
+.products-message p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Try Again button */
+.products-message button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Hover effect */
+.products-message button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Keyboard accessibility */
+.products-message button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Responsive error UI */
+@media (max-width: 600px) {
+  .products-message {
+    padding: 24px 12px;
+  }
+
+  .products-message button {
+    width: 100%;
+    max-width: 200px;
+  }
 }
 
 .back-link {
