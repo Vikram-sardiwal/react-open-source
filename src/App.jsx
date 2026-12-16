@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./App.css";
 import { Route, Routes } from "react-router-dom";
 import ErrorPage from "./components/ErrorPage.jsx";
@@ -6,16 +7,18 @@ import Navbar from "./components/Navbar.jsx";
 import ProductDetails from "./components/ProductDetails.jsx";
 import ProductList from "./components/ProductList.jsx";
 
+
 function App() {
+  const [search, setSearch] = useState("");
   return (
     <>
-    <Navbar/>
+    <Navbar search={search} setSearch={setSearch}/>
       <Routes>
         <Route
           path="/"
           element={
             <>
-              <ProductList />
+              <ProductList search={search}/>
               <Footer />
             </>
           }
