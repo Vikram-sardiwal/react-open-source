@@ -189,7 +189,7 @@
   cursor: pointer;
   font: inherit;
   font-weight: 700;
-  transition: background 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .add-to-cart-button:hover {
@@ -375,6 +375,13 @@ html[data-theme="dark"] .welcome p {
   outline-offset: 3px;
 }
 
+/* Global accessible focus styles */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #8a6ccf;
+  outline-offset: 3px;
+}
+
 /* ── Navbar ── */
 .navbar {
   position: sticky;
@@ -464,6 +471,11 @@ html[data-theme="dark"] .welcome p {
   cursor: pointer;
   padding: 4px;
   color: #213547;
+  transition: color 0.2s ease;
+}
+
+.navbar-hamburger:hover {
+  color: #8a6ccf;
 }
 
 .hamburger-line {
@@ -618,5 +630,17 @@ html[data-theme="dark"] .mobile-link {
 
   .footer-links {
     gap: 1rem;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
