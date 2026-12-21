@@ -4,7 +4,7 @@ import Loading from "./Loading.jsx";
 
 const PRODUCTS_URL = "https://fakestoreapi.com/products";
 
-function ProductList() {
+function ProductList({search}) {
   const [products, setProducts] = useState([]);
   const [status, setStatus] = useState("loading");
 
@@ -25,6 +25,10 @@ function ProductList() {
     loadProducts();
   }, []);
 
+  const filteredProducts = products.filter((product) =>
+  product.title.toLowerCase().includes(search.trim().toLowerCase())
+);
+
   return (
     <main className="products-page">
       <section className="products-hero">
@@ -39,9 +43,14 @@ function ProductList() {
           We couldn&apos;t load the products. Please refresh and try again.
         </p>
       )}
+        {status === "success" && filteredProducts.length === 0 && (
+    <p className="products-message">
+      No products found.
+    </p>
+  )}
       {status === "success" && (
         <section className="product-grid" aria-label="Products">
-          {products.map((product) => (
+          {filteredProducts.map((product) => (
             <Link
               className="product-card"
               to={`/products/${product.id}`}
