@@ -58,6 +58,7 @@ function Navbar() {
           onClick={toggleMenu}
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           <span className={`hamburger-line ${menuOpen ? "open" : ""}`} />
           <span className={`hamburger-line ${menuOpen ? "open" : ""}`} />
@@ -66,7 +67,10 @@ function Navbar() {
       </div>
 
       {menuOpen && (
-        <nav className="navbar-mobile-menu">
+        <nav id="mobile-navigation"
+             className="navbar-mobile-menu"
+             aria-label="Mobile navigation">
+              
           <NavLink
             to="/"
             end
